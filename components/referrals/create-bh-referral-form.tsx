@@ -165,6 +165,10 @@ export function CreateBHReferralForm({ referrerName }: Props) {
 
     startTransition(async () => {
       try {
+        // [TEMPORARY DELAY] - Random delay between 3 and 15 seconds (remove when no longer needed)
+        const delay = Math.floor(Math.random() * (15000 - 3000 + 1)) + 3000;
+        await new Promise((res) => setTimeout(res, delay));
+
         await createBHReferral(formData);
       } catch (error) {
         if (isRedirectError(error)) throw error;
